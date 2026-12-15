@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Trigonometry &amp; Geometry Solver — Question 18</title>
+
+    <!-- Tailwind CSS for responsive layout and modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- KaTeX for crisp LaTeX mathematical rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+    <!-- Three.js for interactive 3D geometric visualization -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Custom subtle scrollbar for the solution panel */
+        .custom-scroll::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .custom-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* 3D Label Overlay Styles */
+        .label-3d {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            user-select: none;
+            transition: opacity 0.2s ease, transform 0.05s linear;
+            white-space: nowrap;
+            z-index: 10;
+        }
+
+        /* Range slider styling */
+        input[type="range"] {
+            accent-color: #4f46e5;
+        }
+
+        /* Step highlight animation */
+        .step-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .step-card.active-step {
+            border-color: #4f46e5;
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.12), 0 4px 10px -2px rgba(79, 70, 229, 0.08);
+            background-color: #ffffff;
+        }
+
+        /* KaTeX overflow safety on small mobile screens */
+        .katex-display {
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 0.25rem 0;
+            margin: 0.5rem 0 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Top Header Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                    Q18
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+                        3D Trigonometry &amp; Folded Sheet Analysis
+                    </h1>
+                    <p class="text-xs text-slate-500">
+                        Interactive 3D Geometric Simulation &amp; Step-by-Step LaTeX Solution
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step Navigation Pills -->
+            <nav id="stepNav" class="flex flex-wrap items-center gap-1.5" aria-label="Solution Steps">
+                <button data-step="0" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                    Overview
+                </button>
+                <button data-step="1" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                    (a)(i) $QS$
+                </button>
+                <button data-step="2" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                    (a)(ii) $\angle RQS$
+                </button>
+                <button data-step="3" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                    (b)(i) $R$ to $PQS$
+                </button>
+                <button data-step="4" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                    (b)(ii) Claim $PX &gt; 8$
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- LEFT / TOP: Interactive 3D Geometry Canvas & Controls (7 cols on desktop) -->
+        <section class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-20">
+            <!-- 3D Viewport Card -->
+            <div class="bg-slate-900 rounded-2xl shadow-lg border border-slate-800 overflow-hidden relative">
+                <!-- Viewport Top HUD -->
+                <div class="absolute top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+                    <div id="stageBadge" class="pointer-events-auto bg-slate-950/80 backdrop-blur-md text-slate-100 border border-slate-700/80 px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 shadow">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
+                        <span id="stageBadgeText">2D Unfolded Metal Sheet $PQRS$</span>
+                    </div>
+
+                    <div class="pointer-events-auto flex items-center gap-1.5">
+                        <button id="btnResetCam" title="Reset Camera" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer">
+                            Reset View
+                        </button>
+                        <button id="btnZoomIn" title="Zoom In" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 w-8 h-8 rounded-xl text-sm font-bold flex items-center justify-center transition cursor-pointer">
+                            +
+                        </button>
+                        <button id="btnZoomOut" title="Zoom Out" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 w-8 h-8 rounded-xl text-sm font-bold flex items-center justify-center transition cursor-pointer">
+                            −
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Three.js Canvas Container -->
+                <div id="canvasContainer" class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] cursor-grab active:cursor-grabbing touch-none">
+                    <canvas id="threeCanvas" class="w-full h-full block"></canvas>
+                    <!-- Projected 2D HTML/LaTeX labels injected dynamically -->
+                    <div id="labelLayer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+                </div>
+
+                <!-- Viewport Bottom Hint & Live Metrics -->
+                <div class="bg-slate-950/90 border-t border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+                    <span class="flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
+                        </svg>
+                        Drag to orbit · Scroll or buttons to zoom
+                    </span>
+                    <div id="liveMetricReadout" class="font-mono text-indigo-300 font-semibold">
+                        Fold Angle: 180.0°
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Animation Controls Panel -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-4">
+                <!-- Fold Angle Controls -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="flex-1">
+                        <div class="flex items-center justify-between mb-1">
+                            <label for="foldSlider" class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                                Dihedral Fold Angle along $QS$
+                            </label>
+                            <span id="foldAngleLabel" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
+                                180° (Flat)
+                            </span>
+                        </div>
+                        <input id="foldSlider" type="range" min="80" max="180" step="0.5" value="180" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
+                        <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
+                            <span>80° (Folded — Fig. 2)</span>
+                            <span>130°</span>
+                            <span>180° (Flat Sheet)</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button id="btnAnimateFold" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span id="btnAnimateFoldText">Animate Fold</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Part (b)(ii) Explorer for Point X on Plane QRS -->
+                <div id="explorerB2" class="hidden pt-3 border-t border-slate-100 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                                Interactive Point $X$ Explorer on Plane $QRS$
+                            </h3>
+                            <p class="text-xs text-slate-500">
+                                Move point $X$ anywhere on plane $QRS$ to test whether $PX$ ever drops to or below $8\text{ cm}$.
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="btnSnapMin" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
+                                Snap $X \to H$ (Min)
+                            </button>
+                            <button id="btnOrbitX" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
+                                Auto-Scan $X$
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                                <span>Slide $X$ parallel to $QS$ ($u$)</span>
+                                <span id="xUVal" class="font-mono text-slate-800">0.0 cm</span>
+                            </div>
+                            <input id="sliderXU" type="range" min="-8" max="8" step="0.1" value="2.5" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+                        </div>
+                        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
+                            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+                                <span>Slide $X$ up plane $QRS$ ($v$)</span>
+                                <span id="xVVal" class="font-mono text-slate-800">4.0 cm</span>
+                            </div>
+                            <input id="sliderXV" type="range" min="-3" max="11" step="0.1" value="4.5" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
+                        </div>
+                    </div>
+
+                    <!-- Live Distance Comparison Banner & 8cm Sphere Toggle -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-xl p-3">
+                        <div class="flex items-center gap-3">
+                            <div class="text-xs text-slate-600">
+                                Live Distance $PX$:
+                                <span id="livePXValue" class="text-base font-extrabold text-emerald-700 ml-1 font-mono">8.95 cm</span>
+                            </div>
+                            <span id="livePXStatus" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">
+                                &gt; 8 cm (Claim Holds)
+                            </span>
+                        </div>
+                        <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
+                            <input id="toggleSphere8" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer" />
+                            Show $8\text{ cm}$ Sphere around $P$
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step Prev / Next Bar -->
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <button id="btnPrevStep" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-semibold transition cursor-pointer">
+                        ← Previous Step
+                    </button>
+                    <span id="stepCounterText" class="text-xs font-medium text-slate-500">
+                        Step 1 of 5
+                    </span>
+                    <button id="btnNextStep" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition cursor-pointer">
+                        Next Step →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT / BOTTOM: Structured Step-by-Step LaTeX Solution Panel (5 cols on desktop) -->
+        <section class="lg:col-span-5 flex flex-col gap-4">
+
+            <!-- Step 0: Problem Statement Card -->
+            <article id="card-0" data-step-card="0" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                        Problem Statement
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">8 marks total</span>
+                </div>
+                <div class="text-sm text-slate-700 leading-relaxed space-y-2.5">
+                    <p>
+                        <strong>(a)</strong> $PQRS$ is a thin quadrilateral metal sheet, where
+                        $PQ = 12\text{ cm}$, $PS = 10\text{ cm}$, $QR = 13\text{ cm}$,
+                        $\angle QPS = 82^\circ$ and $\angle QRS = 65^\circ$. Find
+                        <strong>(i)</strong> the length of $QS$, and <strong>(ii)</strong> $\angle RQS$.
+                    </p>
+                    <p>
+                        <strong>(b)</strong> The metal sheet $PQRS$ is now folded along $QS$ such that the angle between the plane $PQS$ and the plane $QRS$ is $80^\circ$.
+                        <strong>(i)</strong> Find the shortest distance from $R$ to the plane $PQS$.
+                        <strong>(ii)</strong> Let $X$ be any point lying on the plane $QRS$. Someone claims that the distance between $P$ and $X$ exceeds $8\text{ cm}$. Is the claim correct? Explain your answer.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Step 1: Part (a)(i) -->
+            <article id="card-1" data-step-card="1" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                        Part (a)(i) — Length of $QS$
+                    </span>
+                    <span class="text-xs font-semibold text-indigo-600">Cosine Formula</span>
+                </div>
+                <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                    <p>
+                        Consider $\triangle PQS$ on the flat metal sheet. We know two sides $PQ = 12\text{ cm}$, $PS = 10\text{ cm}$, and their included angle $\angle QPS = 82^\circ$.
+                    </p>
+                    <p>Applying the <strong>Cosine Formula</strong> to $\triangle PQS$:</p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$QS^2 = PQ^2 + PS^2 - 2(PQ)(PS)\cos\angle QPS$$
+                        $$QS^2 = 12^2 + 10^2 - 2(12)(10)\cos 82^\circ$$
+                        $$QS = \sqrt{244 - 240\cos 82^\circ} \approx 14.5120\text{ cm}$$
+                    </div>
+                    <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-200 rounded-xl px-3.5 py-2">
+                        <span class="text-xs font-semibold text-indigo-900">Final Answer (3 sig. fig.)</span>
+                        <span class="text-sm font-bold text-indigo-700">$QS \approx 14.5\text{ cm}$</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Step 2: Part (a)(ii) -->
+            <article id="card-2" data-step-card="2" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">
+                        Part (a)(ii) — Finding $\angle RQS$
+                    </span>
+                    <span class="text-xs font-semibold text-sky-600">Sine Formula</span>
+                </div>
+                <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                    <p>
+                        Consider $\triangle QRS$ with $QR = 13\text{ cm}$, $QS \approx 14.5120\text{ cm}$, and $\angle QRS = 65^\circ$. Apply the <strong>Sine Formula</strong> to find $\angle QSR$ first:
+                    </p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$\frac{\sin\angle QSR}{QR} = \frac{\sin\angle QRS}{QS}$$
+                        $$\sin\angle QSR = \frac{13\sin 65^\circ}{14.5120} \approx 0.81188$$
+                    </div>
+                    <p class="text-xs text-slate-600 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5">
+                        <strong>Why no ambiguous case?</strong> Since $QR = 13\text{ cm} &lt; QS \approx 14.51\text{ cm}$, the angle opposite the shorter side must be smaller: $\angle QSR &lt; \angle QRS = 65^\circ$. Hence $\angle QSR$ is strictly acute.
+                    </p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$\angle QSR \approx 54.280^\circ$$
+                        $$\angle RQS = 180^\circ - 65^\circ - 54.280^\circ \approx 60.720^\circ$$
+                    </div>
+                    <div class="flex items-center justify-between bg-sky-50/70 border border-sky-200 rounded-xl px-3.5 py-2">
+                        <span class="text-xs font-semibold text-sky-900">Final Answer (3 sig. fig.)</span>
+                        <span class="text-sm font-bold text-sky-700">$\angle RQS \approx 60.7^\circ$</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Step 3: Part (b)(i) -->
+            <article id="card-3" data-step-card="3" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">
+                        Part (b)(i) — Distance from $R$ to Plane $PQS$
+                    </span>
+                    <span class="text-xs font-semibold text-rose-600">3D Dihedral Angle</span>
+                </div>
+                <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                    <p>
+                        Let $M$ be the foot of the perpendicular from $R$ to the fold line $QS$, and let $N$ be the foot of the perpendicular from $R$ to the plane $PQS$.
+                    </p>
+                    <p>
+                        Since $RM \perp QS$ and $RN \perp \text{plane } PQS$, we have $NM \perp QS$. Thus, the dihedral angle between planes $PQS$ and $QRS$ is $\angle RMN = 80^\circ$.
+                    </p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$RM = QR \sin\angle RQS = 13\sin 60.720^\circ \approx 11.3391\text{ cm}$$
+                        $$RN = RM \sin 80^\circ \approx 11.3391 \sin 80^\circ \approx 11.1668\text{ cm}$$
+                    </div>
+                    <div class="flex items-center justify-between bg-rose-50/70 border border-rose-200 rounded-xl px-3.5 py-2">
+                        <span class="text-xs font-semibold text-rose-900">Shortest Distance $RN$</span>
+                        <span class="text-sm font-bold text-rose-700">$11.2\text{ cm}$ (3 sig. fig.)</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Step 4: Part (b)(ii) -->
+            <article id="card-4" data-step-card="4" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                        Part (b)(ii) — Testing the Claim ($PX &gt; 8\text{ cm}$)
+                    </span>
+                    <span class="text-xs font-semibold text-emerald-600">Minimum Distance</span>
+                </div>
+                <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                    <p>
+                        For any point $X$ on the plane $QRS$, the minimum possible distance $PX$ is the perpendicular distance $PH$ from $P$ to the plane $QRS$.
+                    </p>
+                    <p>
+                        Let $K$ be the foot of the perpendicular from $P$ to $QS$, and $H$ be the foot of the perpendicular from $P$ to plane $QRS$. First find $PK$ using the area of $\triangle PQS$:
+                    </p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$\frac{1}{2}(QS)(PK) = \frac{1}{2}(PQ)(PS)\sin\angle QPS$$
+                        $$PK = \frac{12 \times 10 \times \sin 82^\circ}{14.5120} \approx 8.1885\text{ cm}$$
+                    </div>
+                    <p>
+                        Since $PK \perp QS$ and $PH \perp \text{plane } QRS$, we have $HK \perp QS$ and $\angle PKH = 80^\circ$. In right-angled $\triangle PKH$:
+                    </p>
+                    <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                        $$PH = PK \sin 80^\circ \approx 8.1885 \sin 80^\circ \approx 8.0641\text{ cm}$$
+                    </div>
+                    <p>
+                        Therefore, for <em>every</em> point $X$ on the plane $QRS$:
+                        $$PX \ge PH \approx 8.06\text{ cm} &gt; 8\text{ cm}$$
+                    </p>
+                    <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+                        <span class="text-xs font-bold text-emerald-900">Conclusion</span>
+                        <span class="text-sm font-extrabold text-emerald-700">Yes, the claim is correct!</span>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- Core Mathematical Engine & Interactive 3D Visualization Script -->
+    <script>
+        (function () {
+            "use strict";
+
+            // =========================================================================
+            // 1. EXACT GEOMETRIC CALCULATIONS (Double Precision IEEE 754)
+            // =========================================================================
+            const DEG = Math.PI / 180;
+            const RAD = 180 / Math.PI;
+
+            const PQ = 12;
+            const PS = 10;
+            const QR = 13;
+            const angleQPS = 82 * DEG;
+            const angleQRS = 65 * DEG;
+
+            // (a)(i) Length of QS by Cosine Formula
+            const QS = Math.sqrt(PQ * PQ + PS * PS - 2 * PQ * PS * Math.cos(angleQPS));
+
+            // (a)(ii) Angle QSR and Angle RQS by Sine Formula
+            const sinQSR = (QR * Math.sin(angleQRS)) / QS;
+            const angleQSR = Math.asin(sinQSR); // Strictly acute since QR < QS
+            const angleRQS = Math.PI - angleQRS - angleQSR;
+
+            // Foot K of perpendicular from P to QS
+            const cosPQS = (PQ * PQ + QS * QS - PS * PS) / (2 * PQ * QS);
+            const QK = PQ * cosPQS;
+            const PK = (PQ * PS * Math.sin(angleQPS)) / QS;
+
+            // Foot M of perpendicular from R to QS
+            const QM = QR * Math.cos(angleRQS);
+            const RM = QR * Math.sin(angleRQS);
+
+            // Center QS along the x-axis: Q = (-QS/2, 0, 0), S = (+QS/2, 0, 0)
+            const xQ = -QS / 2;
+            const xS = QS / 2;
+            const xK = xQ + QK;
+            const xM = xQ + QM;
+
+            // Scale down 3D world units slightly so the scene fits comfortably
+            const SCALE = 0.55;
+
+            // =========================================================================
+            // 2. APPLICATION STATE
+            // =========================================================================
+            const state = {
+                currentStep: 0,
+                foldAngleDeg: 180,          // Current dihedral angle (180 = flat, 80 = folded)
+                targetFoldAngleDeg: 180,    // Smooth animation target for dihedral angle
+                isAnimatingFold: false,
+                xU: 2.2,                    // Local coordinate of X along QS from K (cm)
+                xV: 4.5,                    // Local coordinate of X along plane QRS perpendicular to QS (cm)
+                autoOrbitX: false,
+                orbitXTime: 0,
+                showSphere8: true,
+
+                // Spherical orbit camera parameters
+                camTheta: 0.35,             // Azimuthal angle around Y
+                camPhi: 0.42,               // Polar angle from Y-axis
+                camRadius: 14.5,
+                camTarget: new THREE.Vector3(0, 1.0, -0.5),
+
+                // Smooth camera transition targets
+                desiredTheta: 0.35,
+                desiredPhi: 0.42,
+                desiredRadius: 14.5,
+                desiredTarget: new THREE.Vector3(0, 1.0, -0.5),
+                isCameraLerping: false,
+
+                // Pointer drag state
+                isDragging: false,
+                lastPointerX: 0,
+                lastPointerY: 0
+            };
+
+            // =========================================================================
+            // 3. THREE.JS SCENE OBJECTS
+            // =========================================================================
+            let scene, camera, renderer;
+            let meshes = {};
+            let labelElements = {};
+            let clock = new THREE.Clock();
+
+            // Helper: convert cm coordinates to Three.js Vector3
+            function cmVec(x, y, z) {
+                return new THREE.Vector3(x * SCALE, y * SCALE, z * SCALE);
+            }
+
+            // Compute exact 3D points (in cm) for any given fold angle thetaDeg
+            function computeGeometry(thetaDeg) {
+                const theta = thetaDeg * DEG;
+                // Plane PQS lies in y = 0, with P on the -z side (matching Figure 2 perspective)
+                const Q = new THREE.Vector3(xQ, 0, 0);
+                const S = new THREE.Vector3(xS, 0, 0);
+                const K = new THREE.Vector3(xK, 0, 0);
+                const P = new THREE.Vector3(xK, 0, -PK);
+                const M = new THREE.Vector3(xM, 0, 0);
+
+                // Unit vector in plane QRS perpendicular to QS (at theta=180 -> +z, at theta=80 -> up & slightly -z)
+                const uR = new THREE.Vector3(0, Math.sin(theta), -Math.cos(theta));
+                const R = M.clone().addScaledVector(uR, RM);
+
+                // Foot N of perpendicular from R to plane PQS (y = 0)
+                const N = new THREE.Vector3(R.x, 0, R.z);
+
+                // Foot H of perpendicular from P to plane QRS:
+                // Projection of KP = (0, 0, -PK) onto uR = (0, sin t, -cos t) is (PK cos t) uR
+                const KH = PK * Math.cos(theta);
+                const H = K.clone().addScaledVector(uR, KH);
+
+                // Movable point X on plane QRS:
+                // Origin at K, x-offset xU along QS, v-offset xV along uR
+                const X = new THREE.Vector3(xK + state.xU, 0, 0).addScaledVector(uR, state.xV);
+
+                // Live lengths (cm)
+                const RN = R.distanceTo(N);
+                const PH = P.distanceTo(H);
+                const PX = P.distanceTo(X);
+
+                return { Q, S, P, K, M, R, N, H, X, uR, RN, PH, PX };
+            }
+
+            // Helper to create or update a line segment mesh (using thin cylinders for crisp thickness)
+            function createCylinderEdge(radius, color, opacity = 1.0) {
+                const geo = new THREE.CylinderGeometry(radius, radius, 1, 12);
+                const mat = new THREE.MeshStandardMaterial({
+                    color: color,
+                    roughness: 0.35,
+                    metalness: 0.1,
+                    transparent: opacity < 1.0,
+                    opacity: opacity
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                scene.add(mesh);
+                return mesh;
+            }
+
+            const UP_VEC = new THREE.Vector3(0, 1, 0);
+            function positionCylinderEdge(mesh, aCm, bCm) {
+                const a = cmVec(aCm.x, aCm.y, aCm.z);
+                const b = cmVec(bCm.x, bCm.y, bCm.z);
+                const dir = new THREE.Vector3().subVectors(b, a);
+                const len = dir.length();
+                if (len < 1e-5) {
+                    mesh.visible = false;
+                    return;
+                }
+                mesh.scale.set(1, len, 1);
+                mesh.position.copy(a).addScaledVector(dir, 0.5);
+                mesh.quaternion.setFromUnitVectors(UP_VEC, dir.normalize());
+            }
+
+            // Helper for dashed lines (useful for projections & altitudes)
+            function createDashedLine(color) {
+                const geo = new THREE.BufferGeometry().setFromPoints([
+                    new THREE.Vector3(0, 0, 0),
+                    new THREE.Vector3(0, 1, 0)
+                ]);
+                const mat = new THREE.LineDashedMaterial({
+                    color: color,
+                    dashSize: 0.18,
+                    gapSize: 0.12,
+                    transparent: true,
+                    opacity: 0.95
+                });
+                const line = new THREE.Line(geo, mat);
+                scene.add(line);
+                return line;
+            }
+
+            function updateDashedLine(line, aCm, bCm) {
+                const pos = line.geometry.attributes.position;
+                pos.setXYZ(0, aCm.x * SCALE, aCm.y * SCALE, aCm.z * SCALE);
+                pos.setXYZ(1, bCm.x * SCALE, bCm.y * SCALE, bCm.z * SCALE);
+                pos.needsUpdate = true;
+                line.computeLineDistances();
+            }
+
+            // Helper for creating a vertex sphere marker
+            function createPointMarker(radius, color) {
+                const geo = new THREE.SphereGeometry(radius, 20, 20);
+                const mat = new THREE.MeshStandardMaterial({
+                    color: color,
+                    roughness: 0.25,
+                    metalness: 0.15
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                scene.add(mesh);
+                return mesh;
+            }
+
+            // Helper for creating a right-angle square symbol in 3D
+            function createRightAngleMarker(color) {
+                const geo = new THREE.BufferGeometry();
+                const pts = new Float32Array(3 * 3); // 3 vertices forming an L corner
+                geo.setAttribute("position", new THREE.BufferAttribute(pts, 3));
+                const mat = new THREE.LineBasicMaterial({ color: color, linewidth: 2 });
+                const line = new THREE.Line(geo, mat);
+                scene.add(line);
+                return line;
+            }
+
+            function updateRightAngleMarker(line, cornerCm, dir1, dir2, sizeCm = 0.75) {
+                const u1 = dir1.clone().normalize().multiplyScalar(sizeCm);
+                const u2 = dir2.clone().normalize().multiplyScalar(sizeCm);
+                const p1 = cornerCm.clone().add(u1);
+                const p2 = cornerCm.clone().add(u1).add(u2);
+                const p3 = cornerCm.clone().add(u2);
+                const pos = line.geometry.attributes.position;
+                pos.setXYZ(0, p1.x * SCALE, p1.y * SCALE, p1.z * SCALE);
+                pos.setXYZ(1, p2.x * SCALE, p2.y * SCALE, p2.z * SCALE);
+                pos.setXYZ(2, p3.x * SCALE, p3.y * SCALE, p3.z * SCALE);
+                pos.needsUpdate = true;
+            }
+
+            // Helper for creating a 3D angle arc sector mesh
+            function createAngleSector(color, opacity = 0.45) {
+                const segments = 24;
+                const geo = new THREE.BufferGeometry();
+                const positions = new Float32Array((segments + 2) * 3);
+                const indices = [];
+                for (let i = 1; i <= segments; i++) {
+                    indices.push(0, i, i + 1);
+                }
+                geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+                geo.setIndex(indices);
+                const mat = new THREE.MeshBasicMaterial({
+                    color: color,
+                    transparent: true,
+                    opacity: opacity,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                mesh.userData.segments = segments;
+                scene.add(mesh);
+                return mesh;
+            }
+
+            function updateAngleSector(mesh, vertexCm, dirACm, dirBCm, radiusCm = 2.0) {
+                const segs = mesh.userData.segments;
+                const a = dirACm.clone().normalize();
+                const b = dirBCm.clone().normalize();
+                const dot = THREE.MathUtils.clamp(a.dot(b), -1, 1);
+                const totalAngle = Math.acos(dot);
+
+                // Build orthonormal basis in the plane of a and b
+                const perp = b.clone().addScaledVector(a, -dot);
+                if (perp.lengthSq() < 1e-6) {
+                    mesh.visible = false;
+                    return;
+                }
+                perp.normalize();
+
+                const pos = mesh.geometry.attributes.position;
+                pos.setXYZ(0, vertexCm.x * SCALE, vertexCm.y * SCALE, vertexCm.z * SCALE);
+                for (let i = 0; i <= segs; i++) {
+                    const t = (i / segs) * totalAngle;
+                    const pt = vertexCm.clone()
+                        .addScaledVector(a, Math.cos(t) * radiusCm)
+                        .addScaledVector(perp, Math.sin(t) * radiusCm);
+                    pos.setXYZ(i + 1, pt.x * SCALE, pt.y * SCALE, pt.z * SCALE);
+                }
+                pos.needsUpdate = true;
+            }
+
+            // Helper for creating a triangle face mesh
+            function createTriangleMesh(color, opacity = 0.85) {
+                const geo = new THREE.BufferGeometry();
+                const positions = new Float32Array(9);
+                geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+                geo.setIndex([0, 1, 2]);
+                const mat = new THREE.MeshStandardMaterial({
+                    color: color,
+                    transparent: true,
+                    opacity: opacity,
+                    side: THREE.DoubleSide,
+                    roughness: 0.45,
+                    metalness: 0.15
+                });
+                const mesh = new THREE.Mesh(geo, mat);
+                scene.add(mesh);
+                return mesh;
+            }
+
+            function updateTriangleMesh(mesh, aCm, bCm, cCm) {
+                const pos = mesh.geometry.attributes.position;
+                pos.setXYZ(0, aCm.x * SCALE, aCm.y * SCALE, aCm.z * SCALE);
+                pos.setXYZ(1, bCm.x * SCALE, bCm.y * SCALE, bCm.z * SCALE);
+                pos.setXYZ(2, cCm.x * SCALE, cCm.y * SCALE, cCm.z * SCALE);
+                pos.needsUpdate = true;
+                mesh.geometry.computeVertexNormals();
+            }
+
+            // Initialize Three.js scene and all geometric primitives
+            function initThree() {
+                const container = document.getElementById("canvasContainer");
+                const canvas = document.getElementById("threeCanvas");
+
+                scene = new THREE.Scene();
+                scene.background = new THREE.Color(0x0f172a);
+
+                const width = container.clientWidth || 640;
+                const height = container.clientHeight || 440;
+                camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 120);
+
+                renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(width, height, false);
+
+                // Lighting setup for crisp metallic sheet depth
+                const ambient = new THREE.AmbientLight(0xffffff, 0.65);
+                scene.add(ambient);
+
+                const dirLight1 = new THREE.DirectionalLight(0xffffff, 0.85);
+                dirLight1.position.set(10, 18, 12);
+                scene.add(dirLight1);
+
+                const dirLight2 = new THREE.DirectionalLight(0x818cf8, 0.4);
+                dirLight2.position.set(-12, 8, -10);
+                scene.add(dirLight2);
+
+                // Subtle reference floor grid for plane PQS (y = 0)
+                const grid = new THREE.GridHelper(22, 22, 0x334155, 0x1e293b);
+                grid.position.y = -0.02;
+                scene.add(grid);
+                meshes.grid = grid;
+
+                // Extended translucent plane QRS helper (visible in step 4 to emphasize "plane QRS")
+                const extPlaneGeo = new THREE.PlaneGeometry(24 * SCALE, 18 * SCALE);
+                const extPlaneMat = new THREE.MeshBasicMaterial({
+                    color: 0x38bdf8,
+                    transparent: true,
+                    opacity: 0.12,
+                    side: THREE.DoubleSide,
+                    depthWrite: false
+                });
+                meshes.extendedPlaneQRS = new THREE.Mesh(extPlaneGeo, extPlaneMat);
+                scene.add(meshes.extendedPlaneQRS);
+
+                // Two main metal sheet triangles: PQS and QRS
+                meshes.triPQS = createTriangleMesh(0x4f46e5, 0.72); // Indigo
+                meshes.triQRS = createTriangleMesh(0x0ea5e9, 0.72); // Sky Blue
+
+                // Auxiliary right triangles for (b)(i) and (b)(ii)
+                meshes.triRMN = createTriangleMesh(0xf43f5e, 0.35); // Rose for R-M-N
+                meshes.triPKH = createTriangleMesh(0x10b981, 0.35); // Emerald for P-K-H
+
+                // Sheet edges
+                meshes.edgePQ = createCylinderEdge(0.045, 0xe2e8f0);
+                meshes.edgePS = createCylinderEdge(0.045, 0xe2e8f0);
+                meshes.edgeQR = createCylinderEdge(0.045, 0xe2e8f0);
+                meshes.edgeRS = createCylinderEdge(0.045, 0xe2e8f0);
+                meshes.edgeQS = createCylinderEdge(0.06, 0xfbbf24); // Fold axis QS in amber
+
+                // Step (b)(i) construction edges (RM, RN, MN)
+                meshes.edgeRM = createCylinderEdge(0.045, 0xfb7185);
+                meshes.edgeRN = createCylinderEdge(0.065, 0xf43f5e);
+                meshes.edgeMN = createDashedLine(0xfda4af);
+
+                // Step (b)(ii) construction edges (PK, PH, KH, PX, HX)
+                meshes.edgePK = createCylinderEdge(0.045, 0x34d399);
+                meshes.edgePH = createCylinderEdge(0.065, 0x10b981);
+                meshes.edgeKH = createDashedLine(0x6ee7b7);
+                meshes.edgePX = createCylinderEdge(0.055, 0xf59e0b);
+                meshes.edgeHX = createDashedLine(0xfde68a);
+
+                // 8 cm radius reference sphere centered at P (proves sphere never intersects plane QRS!)
+                const sphere8Geo = new THREE.SphereGeometry(8 * SCALE, 36, 24);
+                const sphere8Mat = new THREE.MeshStandardMaterial({
+                    color: 0xf59e0b,
+                    transparent: true,
+                    opacity: 0.14,
+                    roughness: 0.3,
+                    metalness: 0.1,
+                    depthWrite: false,
+                    side: THREE.DoubleSide
+                });
+                meshes.sphere8 = new THREE.Mesh(sphere8Geo, sphere8Mat);
+                const sphere8Wire = new THREE.LineSegments(
+                    new THREE.WireframeGeometry(new THREE.SphereGeometry(8 * SCALE, 18, 12)),
+                    new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.18 })
+                );
+                meshes.sphere8.add(sphere8Wire);
+                scene.add(meshes.sphere8);
+
+                // Vertex markers
+                meshes.ptP = createPointMarker(0.14, 0x818cf8);
+                meshes.ptQ = createPointMarker(0.14, 0xfbbf24);
+                meshes.ptS = createPointMarker(0.14, 0xfbbf24);
+                meshes.ptR = createPointMarker(0.14, 0x38bdf8);
+                meshes.ptM = createPointMarker(0.11, 0xfb7185);
+                meshes.ptN = createPointMarker(0.12, 0xf43f5e);
+                meshes.ptK = createPointMarker(0.11, 0x34d399);
+                meshes.ptH = createPointMarker(0.13, 0x10b981);
+                meshes.ptX = createPointMarker(0.15, 0xf59e0b);
+
+                // Angle sectors
+                meshes.arcQPS = createAngleSector(0xa5b4fc, 0.55);
+                meshes.arcQRS = createAngleSector(0x7dd3fc, 0.55);
+                meshes.arcRQS = createAngleSector(0xfde047, 0.6);
+                meshes.arcRMN = createAngleSector(0xf43f5e, 0.55);
+                meshes.arcPKH = createAngleSector(0x10b981, 0.55);
+
+                // Right-angle symbols
+                meshes.raRMQ = createRightAngleMarker(0xfda4af);
+                meshes.raRNM = createRightAngleMarker(0xf43f5e);
+                meshes.raPKQ = createRightAngleMarker(0x6ee7b7);
+                meshes.raPHK = createRightAngleMarker(0x10b981);
+
+                // Create projected 2D HTML labels
+                initLabels();
+                updateCameraPosition();
+            }
+
+            // =========================================================================
+            // 4. PROJECTED 2D FLOATING LABELS OVER 3D CANVAS
+            // =========================================================================
+            function createLabel(id, html, bgClass) {
+                const layer = document.getElementById("labelLayer");
+                const el = document.createElement("div");
+                el.id = "lbl-" + id;
+                el.className = `label-3d px-2 py-0.5 rounded-md text-xs font-bold shadow-md border ${bgClass}`;
+                el.innerHTML = html;
+                layer.appendChild(el);
+                labelElements[id] = el;
+            }
+
+            function initLabels() {
+                // Vertices
+                createLabel("P", "P", "bg-indigo-600/95 text-white border-indigo-400");
+                createLabel("Q", "Q", "bg-amber-500/95 text-slate-950 border-amber-300");
+                createLabel("R", "R", "bg-sky-500/95 text-slate-950 border-sky-300");
+                createLabel("S", "S", "bg-amber-500/95 text-slate-950 border-amber-300");
+
+                // Auxiliary points
+                createLabel("M", "M", "bg-rose-950/90 text-rose-200 border-rose-500/70");
+                createLabel("N", "N", "bg-rose-600/95 text-white border-rose-300");
+                createLabel("K", "K", "bg-emerald-950/90 text-emerald-200 border-emerald-500/70");
+                createLabel("H", "H", "bg-emerald-600/95 text-white border-emerald-300");
+                createLabel("X", "X", "bg-amber-500/95 text-slate-950 border-amber-200");
+
+                // Key measurement badges
+                createLabel("lenPQ", "12 cm", "bg-slate-900/85 text-slate-200 border-slate-600 text-[11px] font-medium");
+                createLabel("lenPS", "10 cm", "bg-slate-900/85 text-slate-200 border-slate-600 text-[11px] font-medium");
+                createLabel("lenQR", "13 cm", "bg-slate-900/85 text-slate-200 border-slate-600 text-[11px] font-medium");
+                createLabel("lenQS", "QS ≈ 14.5 cm", "bg-amber-950/90 text-amber-300 border-amber-500/70 text-[11px]");
+                createLabel("angQPS", "82°", "bg-indigo-950/90 text-indigo-200 border-indigo-500/60 text-[11px]");
+                createLabel("angQRS", "65°", "bg-sky-950/90 text-sky-200 border-sky-500/60 text-[11px]");
+                createLabel("angRQS", "∠RQS ≈ 60.7°", "bg-yellow-950/90 text-yellow-300 border-yellow-500/70 text-[11px]");
+                createLabel("lenRN", "RN ≈ 11.2 cm", "bg-rose-600/95 text-white border-rose-300 text-[11px]");
+                createLabel("lenRM", "RM ≈ 11.34 cm", "bg-rose-950/90 text-rose-200 border-rose-500/60 text-[11px]");
+                createLabel("lenPH", "PH ≈ 8.06 cm", "bg-emerald-600/95 text-white border-emerald-300 text-[11px]");
+                createLabel("lenPX", "PX = 8.95 cm", "bg-amber-600/95 text-white border-amber-300 text-[11px]");
+            }
+
+            function projectLabel(id, posCm, visible, offsetY = 0) {
+                const el = labelElements[id];
+                if (!el) return;
+                if (!visible) {
+                    el.style.opacity = "0";
+                    return;
+                }
+                const container = document.getElementById("canvasContainer");
+                const v = cmVec(posCm.x, posCm.y, posCm.z).project(camera);
+                // Hide if behind camera
+                if (v.z > 1) {
+                    el.style.opacity = "0";
+                    return;
+                }
+                const x = (v.x * 0.5 + 0.5) * container.clientWidth;
+                const y = (-v.y * 0.5 + 0.5) * container.clientHeight + offsetY;
+                el.style.opacity = "1";
+                el.style.left = `${x}px`;
+                el.style.top = `${y}px`;
+            }
+
+            // =========================================================================
+            // 5. UPDATE SCENE GEOMETRY & VISIBILITY PER STEP
+            // =========================================================================
+            function updateSceneGeometry() {
+                const g = computeGeometry(state.foldAngleDeg);
+                const step = state.currentStep;
+
+                // Update sheet triangles
+                updateTriangleMesh(meshes.triPQS, g.P, g.Q, g.S);
+                updateTriangleMesh(meshes.triQRS, g.Q, g.R, g.S);
+
+                // Adjust sheet emphasis per step
+                meshes.triPQS.material.opacity = step === 2 ? 0.25 : (step === 4 ? 0.55 : 0.72);
+                meshes.triQRS.material.opacity = step === 1 ? 0.25 : (step === 4 ? 0.45 : 0.72);
+
+                // Extended translucent plane QRS (shown in step 4 so user sees plane QRS extends infinitely)
+                meshes.extendedPlaneQRS.visible = (step === 4);
+                if (step === 4) {
+                    // Align plane with x-axis and uR
+                    const centerCm = new THREE.Vector3(0, 0, 0).addScaledVector(g.uR, 4.5);
+                    meshes.extendedPlaneQRS.position.copy(cmVec(centerCm.x, centerCm.y, centerCm.z));
+                    const xAxis = new THREE.Vector3(1, 0, 0);
+                    const yAxis = g.uR.clone().normalize();
+                    const zAxis = new THREE.Vector3().crossVectors(xAxis, yAxis).normalize();
+                    const rotMat = new THREE.Matrix4().makeBasis(xAxis, yAxis, zAxis);
+                    meshes.extendedPlaneQRS.quaternion.setFromRotationMatrix(rotMat);
+                }
+
+                // Update main edges
+                positionCylinderEdge(meshes.edgePQ, g.P, g.Q);
+                positionCylinderEdge(meshes.edgePS, g.P, g.S);
+                positionCylinderEdge(meshes.edgeQR, g.Q, g.R);
+                positionCylinderEdge(meshes.edgeRS, g.R, g.S);
+                positionCylinderEdge(meshes.edgeQS, g.Q, g.S);
+
+                // Highlight QS in step 1
+                meshes.edgeQS.material.color.setHex(step === 1 ? 0xf59e0b : 0xfbbf24);
+
+                // Update main vertices
+                meshes.ptP.position.copy(cmVec(g.P.x, g.P.y, g.P.z));
+                meshes.ptQ.position.copy(cmVec(g.Q.x, g.Q.y, g.Q.z));
+                meshes.ptR.position.copy(cmVec(g.R.x, g.R.y, g.R.z));
+                meshes.ptS.position.copy(cmVec(g.S.x, g.S.y, g.S.z));
+
+                // Angle arcs for part (a)
+                const showArcQPS = (step === 0 || step === 1);
+                meshes.arcQPS.visible = showArcQPS;
+                if (showArcQPS) {
+                    updateAngleSector(meshes.arcQPS, g.P, g.Q.clone().sub(g.P), g.S.clone().sub(g.P), 2.1);
+                }
+
+                const showArcQRS = (step === 0 || step === 2);
+                meshes.arcQRS.visible = showArcQRS;
+                if (showArcQRS) {
+                    updateAngleSector(meshes.arcQRS, g.R, g.Q.clone().sub(g.R), g.S.clone().sub(g.R), 2.2);
+                }
+
+                const showArcRQS = (step === 2);
+                meshes.arcRQS.visible = showArcRQS;
+                if (showArcRQS) {
+                    updateAngleSector(meshes.arcRQS, g.Q, g.R.clone().sub(g.Q), g.S.clone().sub(g.Q), 2.4);
+                }
+
+                // Step (b)(i) geometry: Triangle RMN
+                const showB1 = (step === 3);
+                meshes.triRMN.visible = showB1;
+                meshes.edgeRM.visible = showB1;
+                meshes.edgeRN.visible = showB1;
+                meshes.edgeMN.visible = showB1;
+                meshes.ptM.visible = showB1;
+                meshes.ptN.visible = showB1;
+                meshes.arcRMN.visible = showB1 && state.foldAngleDeg < 175;
+                meshes.raRMQ.visible = showB1;
+                meshes.raRNM.visible = showB1 && state.foldAngleDeg < 175;
+
+                if (showB1) {
+                    updateTriangleMesh(meshes.triRMN, g.R, g.M, g.N);
+                    positionCylinderEdge(meshes.edgeRM, g.R, g.M);
+                    positionCylinderEdge(meshes.edgeRN, g.R, g.N);
+                    updateDashedLine(meshes.edgeMN, g.M, g.N);
+                    meshes.ptM.position.copy(cmVec(g.M.x, g.M.y, g.M.z));
+                    meshes.ptN.position.copy(cmVec(g.N.x, g.N.y, g.N.z));
+
+                    updateRightAngleMarker(meshes.raRMQ, g.M, g.R.clone().sub(g.M), g.Q.clone().sub(g.M), 0.9);
+                    if (g.N.distanceTo(g.M) > 0.15 && g.R.distanceTo(g.N) > 0.15) {
+                        updateRightAngleMarker(meshes.raRNM, g.N, g.R.clone().sub(g.N), g.M.clone().sub(g.N), 0.8);
+                        updateAngleSector(meshes.arcRMN, g.M, g.R.clone().sub(g.M), g.N.clone().sub(g.M), 1.9);
+                    }
+                }
+
+                // Step (b)(ii) geometry: Triangle PKH + Movable point X + 8cm Sphere
+                const showB2 = (step === 4);
+                meshes.triPKH.visible = showB2;
+                meshes.edgePK.visible = showB2;
+                meshes.edgePH.visible = showB2;
+                meshes.edgeKH.visible = showB2;
+                meshes.edgePX.visible = showB2;
+                meshes.edgeHX.visible = showB2;
+                meshes.ptK.visible = showB2;
+                meshes.ptH.visible = showB2;
+                meshes.ptX.visible = showB2;
+                meshes.arcPKH.visible = showB2 && state.foldAngleDeg < 175;
+                meshes.raPKQ.visible = showB2;
+                meshes.raPHK.visible = showB2 && state.foldAngleDeg < 175;
+                meshes.sphere8.visible = showB2 && state.showSphere8;
+
+                if (showB2) {
+                    updateTriangleMesh(meshes.triPKH, g.P, g.K, g.H);
+                    positionCylinderEdge(meshes.edgePK, g.P, g.K);
+                    positionCylinderEdge(meshes.edgePH, g.P, g.H);
+                    updateDashedLine(meshes.edgeKH, g.K, g.H);
+                    positionCylinderEdge(meshes.edgePX, g.P, g.X);
+                    updateDashedLine(meshes.edgeHX, g.H, g.X);
+
+                    meshes.ptK.position.copy(cmVec(g.K.x, g.K.y, g.K.z));
+                    meshes.ptH.position.copy(cmVec(g.H.x, g.H.y, g.H.z));
+                    meshes.ptX.position.copy(cmVec(g.X.x, g.X.y, g.X.z));
+                    meshes.sphere8.position.copy(cmVec(g.P.x, g.P.y, g.P.z));
+
+                    updateRightAngleMarker(meshes.raPKQ, g.K, g.P.clone().sub(g.K), g.Q.clone().sub(g.K), 0.85);
+                    if (g.H.distanceTo(g.K) > 0.15 && g.P.distanceTo(g.H) > 0.15) {
+                        updateRightAngleMarker(meshes.raPHK, g.H, g.P.clone().sub(g.H), g.K.clone().sub(g.H), 0.75);
+                        updateAngleSector(meshes.arcPKH, g.K, g.P.clone().sub(g.K), g.H.clone().sub(g.K), 1.6);
+                    }
+
+                    // Update live PX readout UI
+                    updateLiveB2Readout(g);
+                }
+
+                // Update 2D projected labels
+                projectLabel("P", g.P, true, -18);
+                projectLabel("Q", g.Q, true, 18);
+                projectLabel("R", g.R, true, -18);
+                projectLabel("S", g.S, true, 16);
+
+                projectLabel("M", g.M, showB1, 18);
+                projectLabel("N", g.N, showB1, 18);
+                projectLabel("K", g.K, showB2, 18);
+                projectLabel("H", g.H, showB2, -16);
+                projectLabel("X", g.X, showB2, -18);
+
+                const midPQ = g.P.clone().lerp(g.Q, 0.5);
+                const midPS = g.P.clone().lerp(g.S, 0.5);
+                const midQR = g.Q.clone().lerp(g.R, 0.5);
+                const midQS = g.Q.clone().lerp(g.S, 0.5);
+
+                projectLabel("lenPQ", midPQ, step === 0 || step === 1, -12);
+                projectLabel("lenPS", midPS, step === 0 || step === 1, -12);
+                projectLabel("lenQR", midQR, step === 0 || step === 2, -12);
+                projectLabel("lenQS", midQS, step === 1 || step === 2, 16);
+
+                // Angle label positions
+                const posQPS = g.P.clone()
+                    .addScaledVector(g.Q.clone().sub(g.P).normalize(), 2.2)
+                    .addScaledVector(g.S.clone().sub(g.P).normalize(), 2.2);
+                projectLabel("angQPS", posQPS, showArcQPS, 0);
+
+                const posQRS = g.R.clone()
+                    .addScaledVector(g.Q.clone().sub(g.R).normalize(), 2.3)
+                    .addScaledVector(g.S.clone().sub(g.R).normalize(), 2.3);
+                projectLabel("angQRS", posQRS, showArcQRS, 0);
+
+                const posRQS = g.Q.clone()
+                    .addScaledVector(g.R.clone().sub(g.Q).normalize(), 2.6)
+                    .addScaledVector(g.S.clone().sub(g.Q).normalize(), 2.6);
+                projectLabel("angRQS", posRQS, showArcRQS, 0);
+
+                // Distance labels for (b)(i) and (b)(ii)
+                if (showB1) {
+                    labelElements.lenRN.textContent = `RN = ${g.RN.toFixed(2)} cm`;
+                    labelElements.lenRM.textContent = `RM = ${RM.toFixed(2)} cm`;
+                }
+                projectLabel("lenRN", g.R.clone().lerp(g.N, 0.5), showB1 && state.foldAngleDeg < 175, 0);
+                projectLabel("lenRM", g.R.clone().lerp(g.M, 0.55), showB1, -14);
+
+                if (showB2) {
+                    labelElements.lenPH.textContent = `PH = ${g.PH.toFixed(2)} cm`;
+                    labelElements.lenPX.textContent = `PX = ${g.PX.toFixed(2)} cm`;
+                }
+                projectLabel("lenPH", g.P.clone().lerp(g.H, 0.5), showB2 && state.foldAngleDeg < 175, -14);
+                projectLabel("lenPX", g.P.clone().lerp(g.X, 0.55), showB2, 14);
+
+                // Update bottom live metric readout
+                const readout = document.getElementById("liveMetricReadout");
+                if (step === 3) {
+                    readout.textContent = `Fold: ${state.foldAngleDeg.toFixed(1)}°  |  RN = ${g.RN.toFixed(2)} cm`;
+                } else if (step === 4) {
+                    readout.textContent = `Fold: ${state.foldAngleDeg.toFixed(1)}°  |  Min PH = ${g.PH.toFixed(2)} cm  |  PX = ${g.PX.toFixed(2)} cm`;
+                } else {
+                    readout.textContent = `Fold Angle: ${state.foldAngleDeg.toFixed(1)}°`;
+                }
+            }
+
+            function updateLiveB2Readout(g) {
+                const pxVal = document.getElementById("livePXValue");
+                const pxStatus = document.getElementById("livePXStatus");
+                pxVal.textContent = `${g.PX.toFixed(2)} cm`;
+
+                if (g.PX > 8.0) {
+                    pxStatus.textContent = "> 8 cm (Claim Holds)";
+                    pxStatus.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white";
+                } else {
+                    pxStatus.textContent = "≤ 8 cm (Only if angle ≠ 80°)";
+                    pxStatus.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white";
+                }
+            }
+
+            // =========================================================================
+            // 6. CAMERA ORBIT & STEP PRESETS
+            // =========================================================================
+            function updateCameraPosition() {
+                const sinPhi = Math.sin(state.camPhi);
+                const x = state.camTarget.x + state.camRadius * sinPhi * Math.sin(state.camTheta);
+                const y = state.camTarget.y + state.camRadius * Math.cos(state.camPhi);
+                const z = state.camTarget.z + state.camRadius * sinPhi * Math.cos(state.camTheta);
+                camera.position.set(x, y, z);
+                camera.lookAt(state.camTarget);
+            }
+
+            const STEP_CONFIGS = [
+                {
+                    badge: "2D Unfolded Metal Sheet PQRS",
+                    foldAngle: 180,
+                    cam: { theta: 0.05, phi: 0.22, radius: 16.0, target: [0, 0, 0.5] }
+                },
+                {
+                    badge: "Part (a)(i): Cosine Formula in △PQS",
+                    foldAngle: 180,
+                    cam: { theta: 0.08, phi: 0.24, radius: 13.8, target: [0, 0, -1.6] }
+                },
+                {
+                    badge: "Part (a)(ii): Sine Formula in △QRS",
+                    foldAngle: 180,
+                    cam: { theta: -0.05, phi: 0.24, radius: 14.2, target: [-0.2, 0, 2.0] }
+                },
+                {
+                    badge: "Part (b)(i): Folded 80° — Perpendicular RN to Plane PQS",
+                    foldAngle: 80,
+                    cam: { theta: 0.88, phi: 1.08, radius: 13.5, target: [-0.3, 2.2, -0.8] }
+                },
+                {
+                    badge: "Part (b)(ii): Shortest Distance PH = 8.06 cm > 8 cm",
+                    foldAngle: 80,
+                    cam: { theta: 1.18, phi: 1.02, radius: 14.8, target: [0.3, 1.5, -1.8] }
+                }
+            ];
+
+            function setStep(stepIndex) {
+                stepIndex = Math.max(0, Math.min(STEP_CONFIGS.length - 1, stepIndex));
+                state.currentStep = stepIndex;
+                const cfg = STEP_CONFIGS[stepIndex];
+
+                // Trigger smooth fold transition
+                state.targetFoldAngleDeg = cfg.foldAngle;
+                state.isAnimatingFold = true;
+
+                // Trigger smooth camera transition
+                state.desiredTheta = cfg.cam.theta;
+                state.desiredPhi = cfg.cam.phi;
+                state.desiredRadius = cfg.cam.radius;
+                state.desiredTarget.set(cfg.cam.target[0], cfg.cam.target[1], cfg.cam.target[2]);
+                state.isCameraLerping = true;
+
+                // Update HUD badge
+                document.getElementById("stageBadgeText").textContent = cfg.badge;
+                document.getElementById("stepCounterText").textContent = `Step ${stepIndex + 1} of ${STEP_CONFIGS.length}`;
+
+                // Show/hide interactive Point X Explorer
+                const explorer = document.getElementById("explorerB2");
+                if (stepIndex === 4) {
+                    explorer.classList.remove("hidden");
+                } else {
+                    explorer.classList.add("hidden");
+                    state.autoOrbitX = false;
+                }
+
+                // Update Nav pills
+                document.querySelectorAll(".step-pill").forEach((btn) => {
+                    const s = Number(btn.dataset.step);
+                    if (s === stepIndex) {
+                        btn.className = "step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm";
+                    } else {
+                        btn.className = "step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-slate-100 text-slate-600 hover:bg-slate-200";
+                    }
+                });
+
+                // Highlight corresponding solution card & smoothly scroll it into view on desktop
+                document.querySelectorAll("[data-step-card]").forEach((card) => {
+                    const s = Number(card.dataset.stepCard);
+                    if (s === stepIndex) {
+                        card.classList.add("active-step");
+                    } else {
+                        card.classList.remove("active-step");
+                    }
+                });
+
+                // Update Prev/Next button disabled states
+                document.getElementById("btnPrevStep").disabled = (stepIndex === 0);
+                document.getElementById("btnNextStep").disabled = (stepIndex === STEP_CONFIGS.length - 1);
+            }
+
+            // =========================================================================
+            // 7. USER INTERACTIONS (Mouse, Touch, Sliders, Buttons)
+            // =========================================================================
+            function bindEvents() {
+                const container = document.getElementById("canvasContainer");
+
+                // Pointer down (mouse + touch)
+                container.addEventListener("pointerdown", (e) => {
+                    state.isDragging = true;
+                    state.isCameraLerping = false;
+                    state.lastPointerX = e.clientX;
+                    state.lastPointerY = e.clientY;
+                    container.setPointerCapture(e.pointerId);
+                });
+
+                container.addEventListener("pointermove", (e) => {
+                    if (!state.isDragging) return;
+                    const dx = e.clientX - state.lastPointerX;
+                    const dy = e.clientY - state.lastPointerY;
+                    state.lastPointerX = e.clientX;
+                    state.lastPointerY = e.clientY;
+
+                    state.camTheta -= dx * 0.008;
+                    state.camPhi = THREE.MathUtils.clamp(state.camPhi - dy * 0.008, 0.12, Math.PI / 2 - 0.05);
+                    updateCameraPosition();
+                });
+
+                const endDrag = () => { state.isDragging = false; };
+                container.addEventListener("pointerup", endDrag);
+                container.addEventListener("pointercancel", endDrag);
+
+                // Mouse wheel zoom
+                container.addEventListener("wheel", (e) => {
+                    e.preventDefault();
+                    state.isCameraLerping = false;
+                    state.camRadius = THREE.MathUtils.clamp(state.camRadius + e.deltaY * 0.01, 7.5, 25);
+                    updateCameraPosition();
+                }, { passive: false });
+
+                // Zoom & Reset buttons
+                document.getElementById("btnZoomIn").addEventListener("click", () => {
+                    state.isCameraLerping = false;
+                    state.camRadius = THREE.MathUtils.clamp(state.camRadius - 1.5, 7.5, 25);
+                    updateCameraPosition();
+                });
+
+                document.getElementById("btnZoomOut").addEventListener("click", () => {
+                    state.isCameraLerping = false;
+                    state.camRadius = THREE.MathUtils.clamp(state.camRadius + 1.5, 7.5, 25);
+                    updateCameraPosition();
+                });
+
+                document.getElementById("btnResetCam").addEventListener("click", () => {
+                    const cfg = STEP_CONFIGS[state.currentStep];
+                    state.desiredTheta = cfg.cam.theta;
+                    state.desiredPhi = cfg.cam.phi;
+                    state.desiredRadius = cfg.cam.radius;
+                    state.desiredTarget.set(cfg.cam.target[0], cfg.cam.target[1], cfg.cam.target[2]);
+                    state.isCameraLerping = true;
+                });
+
+                // Fold slider
+                const foldSlider = document.getElementById("foldSlider");
+                foldSlider.addEventListener("input", () => {
+                    state.isAnimatingFold = false;
+                    state.foldAngleDeg = parseFloat(foldSlider.value);
+                    state.targetFoldAngleDeg = state.foldAngleDeg;
+                    updateFoldUI();
+                });
+
+                // Animate Fold toggle button
+                document.getElementById("btnAnimateFold").addEventListener("click", () => {
+                    if (Math.abs(state.foldAngleDeg - 80) < 1) {
+                        state.targetFoldAngleDeg = 180;
+                    } else {
+                        state.targetFoldAngleDeg = 80;
+                    }
+                    state.isAnimatingFold = true;
+                });
+
+                // Point X interactive sliders
+                const sliderXU = document.getElementById("sliderXU");
+                const sliderXV = document.getElementById("sliderXV");
+                sliderXU.addEventListener("input", () => {
+                    state.autoOrbitX = false;
+                    state.xU = parseFloat(sliderXU.value);
+                    document.getElementById("xUVal").textContent = `${state.xU.toFixed(1)} cm`;
+                });
+                sliderXV.addEventListener("input", () => {
+                    state.autoOrbitX = false;
+                    state.xV = parseFloat(sliderXV.value);
+                    document.getElementById("xVVal").textContent = `${state.xV.toFixed(1)} cm`;
+                });
+
+                // Snap X to Minimum Point H
+                document.getElementById("btnSnapMin").addEventListener("click", () => {
+                    state.autoOrbitX = false;
+                    const kh = PK * Math.cos(state.foldAngleDeg * DEG);
+                    state.xU = 0;
+                    state.xV = kh;
+                    sliderXU.value = "0";
+                    sliderXV.value = kh.toFixed(2);
+                    document.getElementById("xUVal").textContent = `0.0 cm`;
+                    document.getElementById("xVVal").textContent = `${kh.toFixed(2)} cm`;
+                });
+
+                // Auto-Scan X around H on plane QRS
+                document.getElementById("btnOrbitX").addEventListener("click", () => {
+                    state.autoOrbitX = !state.autoOrbitX;
+                    document.getElementById("btnOrbitX").textContent = state.autoOrbitX ? "Stop Scan" : "Auto-Scan X";
+                });
+
+                // 8 cm sphere toggle
+                document.getElementById("toggleSphere8").addEventListener("change", (e) => {
+                    state.showSphere8 = e.target.checked;
+                });
+
+                // Step pills & cards & Prev/Next buttons
+                document.querySelectorAll(".step-pill").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        const s = Number(btn.dataset.step);
+                        setStep(s);
+                        const card = document.getElementById("card-" + s);
+                        if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                    });
+                });
+
+                document.querySelectorAll("[data-step-card]").forEach((card) => {
+                    card.addEventListener("click", () => {
+                        setStep(Number(card.dataset.stepCard));
+                    });
+                });
+
+                document.getElementById("btnPrevStep").addEventListener("click", () => {
+                    setStep(state.currentStep - 1);
+                    const card = document.getElementById("card-" + state.currentStep);
+                    if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                });
+
+                document.getElementById("btnNextStep").addEventListener("click", () => {
+                    setStep(state.currentStep + 1);
+                    const card = document.getElementById("card-" + state.currentStep);
+                    if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+                });
+
+                // Responsive canvas resize
+                window.addEventListener("resize", handleResize);
+            }
+
+            function updateFoldUI() {
+                const foldSlider = document.getElementById("foldSlider");
+                const foldLabel = document.getElementById("foldAngleLabel");
+                const btnText = document.getElementById("btnAnimateFoldText");
+
+                foldSlider.value = state.foldAngleDeg.toFixed(1);
+                if (Math.abs(state.foldAngleDeg - 180) < 0.6) {
+                    foldLabel.textContent = "180° (Flat)";
+                    btnText.textContent = "Fold to 80°";
+                } else if (Math.abs(state.foldAngleDeg - 80) < 0.6) {
+                    foldLabel.textContent = "80° (Folded)";
+                    btnText.textContent = "Unfold to 180°";
+                } else {
+                    foldLabel.textContent = `${state.foldAngleDeg.toFixed(1)}°`;
+                    btnText.textContent = state.targetFoldAngleDeg === 80 ? "Folding..." : "Unfolding...";
+                }
+            }
+
+            function handleResize() {
+                if (!renderer || !camera) return;
+                const container = document.getElementById("canvasContainer");
+                const width = container.clientWidth;
+                const height = container.clientHeight;
+                if (width === 0 || height === 0) return;
+                camera.aspect = width / height;
+                camera.updateProjectionMatrix();
+                renderer.setSize(width, height, false);
+            }
+
+            // =========================================================================
+            // 8. MAIN ANIMATION LOOP
+            // =========================================================================
+            function animate() {
+                requestAnimationFrame(animate);
+                const dt = Math.min(clock.getDelta(), 0.05);
+
+                // Smooth dihedral fold interpolation
+                if (state.isAnimatingFold) {
+                    const diff = state.targetFoldAngleDeg - state.foldAngleDeg;
+                    if (Math.abs(diff) < 0.15) {
+                        state.foldAngleDeg = state.targetFoldAngleDeg;
+                        state.isAnimatingFold = false;
+                    } else {
+                        state.foldAngleDeg += diff * Math.min(1, dt * 4.5);
+                    }
+                    updateFoldUI();
+                }
+
+                // Smooth camera transition interpolation
+                if (state.isCameraLerping) {
+                    const speed = Math.min(1, dt * 4.8);
+                    state.camTheta += (state.desiredTheta - state.camTheta) * speed;
+                    state.camPhi += (state.desiredPhi - state.camPhi) * speed;
+                    state.camRadius += (state.desiredRadius - state.camRadius) * speed;
+                    state.camTarget.lerp(state.desiredTarget, speed);
+                    updateCameraPosition();
+
+                    const done =
+                        Math.abs(state.desiredTheta - state.camTheta) < 0.005 &&
+                        Math.abs(state.desiredPhi - state.camPhi) < 0.005 &&
+                        Math.abs(state.desiredRadius - state.camRadius) < 0.02 &&
+                        state.camTarget.distanceTo(state.desiredTarget) < 0.02;
+                    if (done) state.isCameraLerping = false;
+                }
+
+                // Auto-Scan X animation on plane QRS (spirals close to H and out)
+                if (state.autoOrbitX && state.currentStep === 4) {
+                    state.orbitXTime += dt * 1.1;
+                    const kh = PK * Math.cos(state.foldAngleDeg * DEG);
+                    const r = 3.2 * (0.5 + 0.5 * Math.sin(state.orbitXTime * 0.7));
+                    state.xU = r * Math.cos(state.orbitXTime);
+                    state.xV = kh + r * Math.sin(state.orbitXTime);
+
+                    document.getElementById("sliderXU").value = state.xU.toFixed(1);
+                    document.getElementById("sliderXV").value = state.xV.toFixed(1);
+                    document.getElementById("xUVal").textContent = `${state.xU.toFixed(1)} cm`;
+                    document.getElementById("xVVal").textContent = `${state.xV.toFixed(1)} cm`;
+                }
+
+                updateSceneGeometry();
+                renderer.render(scene, camera);
+            }
+
+            // =========================================================================
+            // 9. INITIALIZATION ON WINDOW LOAD (with KaTeX Rendering)
+            // =========================================================================
+            window.onload = function () {
+                try {
+                    // Render all LaTeX mathematical expressions via KaTeX auto-render
+                    if (typeof renderMathInElement === "function") {
+                        renderMathInElement(document.body, {
+                            delimiters: [
+                                { left: "$$", right: "$$", display: true },
+                                { left: "$", right: "$", display: false }
+                            ],
+                            throwOnError: false
+                        });
+                    }
+                } catch (mathErr) {
+                    console.error("KaTeX rendering error:", mathErr);
+                }
+
+                try {
+                    initThree();
+                    bindEvents();
+                    setStep(0);
+                    handleResize();
+                    animate();
+                } catch (err) {
+                    console.error("3D initialization error:", err);
+                }
+            };
+        })();
+    </script>
+</body>
+</html>
