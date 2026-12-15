@@ -23,7 +23,7 @@
 
     <style>
         body {
-            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            font-family: 'Inter', 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
         }
@@ -89,33 +89,42 @@
                     Q18
                 </div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
+                    <h1 data-i18n="headerTitle" class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">
                         3D Trigonometry &amp; Folded Sheet Analysis
                     </h1>
-                    <p class="text-xs text-slate-500">
+                    <p data-i18n="headerSubtitle" class="text-xs text-slate-500">
                         Interactive 3D Geometric Simulation &amp; Step-by-Step LaTeX Solution
                     </p>
                 </div>
             </div>
 
-            <!-- Step Navigation Pills -->
-            <nav id="stepNav" class="flex flex-wrap items-center gap-1.5" aria-label="Solution Steps">
-                <button data-step="0" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                    Overview
+            <!-- Right Controls: Step Navigation Pills + Language Switcher -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Step Navigation Pills -->
+                <nav id="stepNav" class="flex flex-wrap items-center gap-1.5" aria-label="Solution Steps">
+                    <button data-step="0" data-i18n="navStep0" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        Overview
+                    </button>
+                    <button data-step="1" data-i18n="navStep1" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        (a)(i) $QS$
+                    </button>
+                    <button data-step="2" data-i18n="navStep2" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        (a)(ii) $\angle RQS$
+                    </button>
+                    <button data-step="3" data-i18n="navStep3" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        (b)(i) $R$ to $PQS$
+                    </button>
+                    <button data-step="4" data-i18n="navStep4" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
+                        (b)(ii) Claim $PX &gt; 8$
+                    </button>
+                </nav>
+
+                <!-- English / Traditional Chinese Toggle Button -->
+                <button id="btnLangToggle" type="button" aria-label="Switch Language" class="inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200 text-xs font-semibold transition cursor-pointer shadow-xs">
+                    <span id="langBadgeEn" class="px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-xs transition">EN</span>
+                    <span id="langBadgeZh" class="px-2 py-1 rounded-lg text-slate-500 transition">繁中</span>
                 </button>
-                <button data-step="1" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                    (a)(i) $QS$
-                </button>
-                <button data-step="2" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                    (a)(ii) $\angle RQS$
-                </button>
-                <button data-step="3" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                    (b)(i) $R$ to $PQS$
-                </button>
-                <button data-step="4" class="step-pill px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer">
-                    (b)(ii) Claim $PX &gt; 8$
-                </button>
-            </nav>
+            </div>
         </div>
     </header>
 
@@ -134,7 +143,7 @@
                     </div>
 
                     <div class="pointer-events-auto flex items-center gap-1.5">
-                        <button id="btnResetCam" title="Reset Camera" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer">
+                        <button id="btnResetCam" data-i18n="btnResetCam" title="Reset Camera" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 px-2.5 py-1.5 rounded-xl text-xs font-medium transition cursor-pointer">
                             Reset View
                         </button>
                         <button id="btnZoomIn" title="Zoom In" class="bg-slate-950/80 hover:bg-slate-800 backdrop-blur-md text-slate-200 border border-slate-700/80 w-8 h-8 rounded-xl text-sm font-bold flex items-center justify-center transition cursor-pointer">
@@ -156,10 +165,10 @@
                 <!-- Viewport Bottom Hint & Live Metrics -->
                 <div class="bg-slate-950/90 border-t border-slate-800 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
                     <span class="flex items-center gap-1.5">
-                        <svg class="w-3.5 h-3.5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-3.5 h-3.5 text-indigo-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5" />
                         </svg>
-                        Drag to orbit · Scroll or buttons to zoom
+                        <span data-i18n="viewportHint">Drag to orbit · Scroll or buttons to zoom</span>
                     </span>
                     <div id="liveMetricReadout" class="font-mono text-indigo-300 font-semibold">
                         Fold Angle: 180.0°
@@ -173,7 +182,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div class="flex-1">
                         <div class="flex items-center justify-between mb-1">
-                            <label for="foldSlider" class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
+                            <label for="foldSlider" data-i18n="foldSliderTitle" class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
                                 Dihedral Fold Angle along $QS$
                             </label>
                             <span id="foldAngleLabel" class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">
@@ -182,9 +191,9 @@
                         </div>
                         <input id="foldSlider" type="range" min="80" max="180" step="0.5" value="180" class="w-full h-2 bg-slate-200 rounded-lg cursor-pointer" />
                         <div class="flex justify-between text-[11px] text-slate-400 mt-0.5">
-                            <span>80° (Folded — Fig. 2)</span>
+                            <span data-i18n="tick80">80° (Folded — Fig. 2)</span>
                             <span>130°</span>
-                            <span>180° (Flat Sheet)</span>
+                            <span data-i18n="tick180">180° (Flat Sheet)</span>
                         </div>
                     </div>
 
@@ -203,15 +212,15 @@
                 <div id="explorerB2" class="hidden pt-3 border-t border-slate-100 space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                            <h3 data-i18n="expB2Title" class="text-xs font-bold uppercase tracking-wider text-emerald-700">
                                 Interactive Point $X$ Explorer on Plane $QRS$
                             </h3>
-                            <p class="text-xs text-slate-500">
+                            <p data-i18n="expB2Desc" class="text-xs text-slate-500">
                                 Move point $X$ anywhere on plane $QRS$ to test whether $PX$ ever drops to or below $8\text{ cm}$.
                             </p>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button id="btnSnapMin" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
+                            <button id="btnSnapMin" data-i18n="btnSnapMin" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-semibold transition cursor-pointer">
                                 Snap $X \to H$ (Min)
                             </button>
                             <button id="btnOrbitX" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer">
@@ -223,14 +232,14 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
                             <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                                <span>Slide $X$ parallel to $QS$ ($u$)</span>
+                                <span data-i18n="sliderXULabel">Slide $X$ parallel to $QS$ ($u$)</span>
                                 <span id="xUVal" class="font-mono text-slate-800">0.0 cm</span>
                             </div>
                             <input id="sliderXU" type="range" min="-8" max="8" step="0.1" value="2.5" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
                         </div>
                         <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/70">
                             <div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
-                                <span>Slide $X$ up plane $QRS$ ($v$)</span>
+                                <span data-i18n="sliderXVLabel">Slide $X$ up plane $QRS$ ($v$)</span>
                                 <span id="xVVal" class="font-mono text-slate-800">4.0 cm</span>
                             </div>
                             <input id="sliderXV" type="range" min="-3" max="11" step="0.1" value="4.5" class="w-full h-1.5 bg-slate-200 rounded-lg cursor-pointer" />
@@ -241,7 +250,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-3 bg-emerald-50/80 border border-emerald-200 rounded-xl p-3">
                         <div class="flex items-center gap-3">
                             <div class="text-xs text-slate-600">
-                                Live Distance $PX$:
+                                <span data-i18n="livePXLabel">Live Distance $PX$:</span>
                                 <span id="livePXValue" class="text-base font-extrabold text-emerald-700 ml-1 font-mono">8.95 cm</span>
                             </div>
                             <span id="livePXStatus" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white">
@@ -250,20 +259,20 @@
                         </div>
                         <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer select-none">
                             <input id="toggleSphere8" type="checkbox" checked class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer" />
-                            Show $8\text{ cm}$ Sphere around $P$
+                            <span data-i18n="sphere8Label">Show $8\text{ cm}$ Sphere around $P$</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Step Prev / Next Bar -->
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                    <button id="btnPrevStep" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-semibold transition cursor-pointer">
+                    <button id="btnPrevStep" data-i18n="btnPrevStep" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 disabled:opacity-40 disabled:cursor-not-allowed text-slate-700 text-xs font-semibold transition cursor-pointer">
                         ← Previous Step
                     </button>
                     <span id="stepCounterText" class="text-xs font-medium text-slate-500">
                         Step 1 of 5
                     </span>
-                    <button id="btnNextStep" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition cursor-pointer">
+                    <button id="btnNextStep" data-i18n="btnNextStep" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition cursor-pointer">
                         Next Step →
                     </button>
                 </div>
@@ -274,7 +283,7 @@
         <section class="lg:col-span-5 flex flex-col gap-4">
 
             <!-- Step 0: Problem Statement Card -->
-            <article id="card-0" data-step-card="0" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+            <article id="card-0" data-step-card="0" data-i18n="card0" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
                         Problem Statement
@@ -297,7 +306,7 @@
             </article>
 
             <!-- Step 1: Part (a)(i) -->
-            <article id="card-1" data-step-card="1" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+            <article id="card-1" data-step-card="1" data-i18n="card1" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
                         Part (a)(i) — Length of $QS$
@@ -322,7 +331,7 @@
             </article>
 
             <!-- Step 2: Part (a)(ii) -->
-            <article id="card-2" data-step-card="2" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+            <article id="card-2" data-step-card="2" data-i18n="card2" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">
                         Part (a)(ii) — Finding $\angle RQS$
@@ -352,7 +361,7 @@
             </article>
 
             <!-- Step 3: Part (b)(i) -->
-            <article id="card-3" data-step-card="3" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+            <article id="card-3" data-step-card="3" data-i18n="card3" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">
                         Part (b)(i) — Distance from $R$ to Plane $PQS$
@@ -378,7 +387,7 @@
             </article>
 
             <!-- Step 4: Part (b)(ii) -->
-            <article id="card-4" data-step-card="4" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
+            <article id="card-4" data-step-card="4" data-i18n="card4" class="step-card bg-white rounded-2xl border-2 border-slate-200 p-5 cursor-pointer">
                 <div class="flex items-center justify-between gap-2 mb-3">
                     <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
                         Part (b)(ii) — Testing the Claim ($PX &gt; 8\text{ cm}$)
@@ -425,7 +434,6 @@
             // 1. EXACT GEOMETRIC CALCULATIONS (Double Precision IEEE 754)
             // =========================================================================
             const DEG = Math.PI / 180;
-            const RAD = 180 / Math.PI;
 
             const PQ = 12;
             const PS = 10;
@@ -460,9 +468,10 @@
             const SCALE = 0.55;
 
             // =========================================================================
-            // 2. APPLICATION STATE
+            // 2. APPLICATION STATE & BILINGUAL (EN / 繁體中文) DICTIONARY
             // =========================================================================
             const state = {
+                lang: "en",
                 currentStep: 0,
                 foldAngleDeg: 180,          // Current dihedral angle (180 = flat, 80 = folded)
                 targetFoldAngleDeg: 180,    // Smooth animation target for dihedral angle
@@ -491,6 +500,246 @@
                 lastPointerX: 0,
                 lastPointerY: 0
             };
+
+            // Bilingual translation dictionary (English HTML snapshots are captured on load before KaTeX renders)
+            const I18N = {
+                en: {
+                    docTitle: "3D Trigonometry & Geometry Solver — Question 18",
+                    foldFlat: "180° (Flat)",
+                    foldFolded: "80° (Folded)",
+                    btnFoldTo80: "Fold to 80°",
+                    btnUnfoldTo180: "Unfold to 180°",
+                    btnFolding: "Folding...",
+                    btnUnfolding: "Unfolding...",
+                    autoScanOn: "Stop Scan",
+                    autoScanOff: "Auto-Scan X",
+                    claimHolds: "> 8 cm (Claim Holds)",
+                    claimFails: "≤ 8 cm (Only if angle ≠ 80°)",
+                    stepCounter: (cur, total) => `Step ${cur} of ${total}`,
+                    metricFoldOnly: (ang) => `Fold Angle: ${ang}°`,
+                    metricB1: (ang, rn) => `Fold: ${ang}°  |  RN = ${rn} cm`,
+                    metricB2: (ang, ph, px) => `Fold: ${ang}°  |  Min PH = ${ph} cm  |  PX = ${px} cm`
+                },
+                zh: {
+                    docTitle: "立體三角學與幾何互動解題 — 第 18 題",
+                    headerTitle: "立體三角學與摺疊金屬片分析",
+                    headerSubtitle: "互動 3D 幾何模擬與逐步 LaTeX 詳解",
+                    navStep0: "題目概覽",
+                    navStep1: "(a)(i) 求 $QS$",
+                    navStep2: "(a)(ii) 求 $\\angle RQS$",
+                    navStep3: "(b)(i) $R$ 至 $PQS$",
+                    navStep4: "(b)(ii) 宣稱 $PX &gt; 8$",
+                    btnResetCam: "重設視角",
+                    viewportHint: "拖曳旋轉視角 · 滾輪或按鈕縮放",
+                    foldSliderTitle: "沿 $QS$ 的二面角（摺疊角）",
+                    tick80: "80°（已摺疊 — 圖 2）",
+                    tick180: "180°（平放金屬片）",
+                    expB2Title: "平面 $QRS$ 上點 $X$ 互動探索器",
+                    expB2Desc: "在平面 $QRS$ 上任意移動點 $X$，測試 $PX$ 會否小於或等於 $8\\text{ cm}$。",
+                    btnSnapMin: "移至 $H$（最短）",
+                    sliderXULabel: "沿平行 $QS$ 方向移動 $X$（$u$）",
+                    sliderXVLabel: "沿平面 $QRS$ 上下移動 $X$（$v$）",
+                    livePXLabel: "即時距離 $PX$：",
+                    sphere8Label: "顯示以 $P$ 為球心、半徑 $8\\text{ cm}$ 的球體",
+                    btnPrevStep: "← 上一步",
+                    btnNextStep: "下一步 →",
+                    foldFlat: "180°（平放）",
+                    foldFolded: "80°（已摺疊）",
+                    btnFoldTo80: "摺疊至 80°",
+                    btnUnfoldTo180: "展開至 180°",
+                    btnFolding: "正在摺疊...",
+                    btnUnfolding: "正在展開...",
+                    autoScanOn: "停止掃描",
+                    autoScanOff: "自動掃描 X",
+                    claimHolds: "> 8 cm（宣稱成立）",
+                    claimFails: "≤ 8 cm（僅限摺角 ≠ 80°）",
+                    stepCounter: (cur, total) => `第 ${cur} 步（共 ${total} 步）`,
+                    metricFoldOnly: (ang) => `摺疊角：${ang}°`,
+                    metricB1: (ang, rn) => `摺角：${ang}°  |  RN = ${rn} cm`,
+                    metricB2: (ang, ph, px) => `摺角：${ang}°  |  最短 PH = ${ph} cm  |  PX = ${px} cm`,
+                    card0: `
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">
+                                題目內容
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">共 8 分</span>
+                        </div>
+                        <div class="text-sm text-slate-700 leading-relaxed space-y-2.5">
+                            <p>
+                                <strong>(a)</strong> $PQRS$ 為一薄四邊形金屬片，其中
+                                $PQ = 12\\text{ cm}$、$PS = 10\\text{ cm}$、$QR = 13\\text{ cm}$、
+                                $\\angle QPS = 82^\\circ$ 及 $\\angle QRS = 65^\\circ$。求
+                                <strong>(i)</strong> $QS$ 的長度，及 <strong>(ii)</strong> $\\angle RQS$。
+                            </p>
+                            <p>
+                                <strong>(b)</strong> 現將 (a) 所述的金屬片 $PQRS$ 沿 $QS$ 摺疊，使平面 $PQS$ 與平面 $QRS$ 之間的交角為 $80^\\circ$。
+                                <strong>(i)</strong> 求由 $R$ 至平面 $PQS$ 的最短距離。
+                                <strong>(ii)</strong> 設 $X$ 為位於平面 $QRS$ 上的任意一點。某人宣稱 $P$ 與 $X$ 之間的距離超過 $8\\text{ cm}$。該宣稱是否正確？試解釋你的答案。
+                            </p>
+                        </div>
+                    `,
+                    card1: `
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">
+                                部分 (a)(i) — 求 $QS$ 的長度
+                            </span>
+                            <span class="text-xs font-semibold text-indigo-600">餘弦公式</span>
+                        </div>
+                        <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                            <p>
+                                考慮平放金屬片上的 $\\triangle PQS$。已知兩邊 $PQ = 12\\text{ cm}$、$PS = 10\\text{ cm}$，及其夾角 $\\angle QPS = 82^\\circ$。
+                            </p>
+                            <p>對 $\\triangle PQS$ 應用<strong>餘弦公式</strong>：</p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$QS^2 = PQ^2 + PS^2 - 2(PQ)(PS)\\cos\\angle QPS$$
+                                $$QS^2 = 12^2 + 10^2 - 2(12)(10)\\cos 82^\\circ$$
+                                $$QS = \\sqrt{244 - 240\\cos 82^\\circ} \\approx 14.5120\\text{ cm}$$
+                            </div>
+                            <div class="flex items-center justify-between bg-indigo-50/70 border border-indigo-200 rounded-xl px-3.5 py-2">
+                                <span class="text-xs font-semibold text-indigo-900">最終答案（準確至三位有效數字）</span>
+                                <span class="text-sm font-bold text-indigo-700">$QS \\approx 14.5\\text{ cm}$</span>
+                            </div>
+                        </div>
+                    `,
+                    card2: `
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-sky-700">
+                                部分 (a)(ii) — 求 $\\angle RQS$
+                            </span>
+                            <span class="text-xs font-semibold text-sky-600">正弦公式</span>
+                        </div>
+                        <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                            <p>
+                                考慮 $\\triangle QRS$，其中 $QR = 13\\text{ cm}$、$QS \\approx 14.5120\\text{ cm}$ 及 $\\angle QRS = 65^\\circ$。先應用<strong>正弦公式</strong>求 $\\angle QSR$：
+                            </p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$\\frac{\\sin\\angle QSR}{QR} = \\frac{\\sin\\angle QRS}{QS}$$
+                                $$\\sin\\angle QSR = \\frac{13\\sin 65^\\circ}{14.5120} \\approx 0.81188$$
+                            </div>
+                            <p class="text-xs text-slate-600 bg-amber-50 border border-amber-200/80 rounded-xl p-2.5">
+                                <strong>為何沒有兩解（模糊情況）？</strong> 由於 $QR = 13\\text{ cm} &lt; QS \\approx 14.51\\text{ cm}$，較短邊所對的角必較小：$\\angle QSR &lt; \\angle QRS = 65^\\circ$。因此 $\\angle QSR$ 必為銳角。
+                            </p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$\\angle QSR \\approx 54.280^\\circ$$
+                                $$\\angle RQS = 180^\\circ - 65^\\circ - 54.280^\\circ \\approx 60.720^\\circ$$
+                            </div>
+                            <div class="flex items-center justify-between bg-sky-50/70 border border-sky-200 rounded-xl px-3.5 py-2">
+                                <span class="text-xs font-semibold text-sky-900">最終答案（準確至三位有效數字）</span>
+                                <span class="text-sm font-bold text-sky-700">$\\angle RQS \\approx 60.7^\\circ$</span>
+                            </div>
+                        </div>
+                    `,
+                    card3: `
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-700">
+                                部分 (b)(i) — 由 $R$ 至平面 $PQS$ 的距離
+                            </span>
+                            <span class="text-xs font-semibold text-rose-600">立體二面角</span>
+                        </div>
+                        <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                            <p>
+                                設 $M$ 為由 $R$ 至摺痕 $QS$ 的垂足，而 $N$ 為由 $R$ 至平面 $PQS$ 的垂足。
+                            </p>
+                            <p>
+                                由於 $RM \\perp QS$ 及 $RN \\perp \\text{平面 } PQS$，可得 $NM \\perp QS$。因此，平面 $PQS$ 與平面 $QRS$ 之間的交角為 $\\angle RMN = 80^\\circ$。
+                            </p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$RM = QR \\sin\\angle RQS = 13\\sin 60.720^\\circ \\approx 11.3391\\text{ cm}$$
+                                $$RN = RM \\sin 80^\\circ \\approx 11.3391 \\sin 80^\\circ \\approx 11.1668\\text{ cm}$$
+                            </div>
+                            <div class="flex items-center justify-between bg-rose-50/70 border border-rose-200 rounded-xl px-3.5 py-2">
+                                <span class="text-xs font-semibold text-rose-900">最短距離 $RN$</span>
+                                <span class="text-sm font-bold text-rose-700">$11.2\\text{ cm}$（三位有效數字）</span>
+                            </div>
+                        </div>
+                    `,
+                    card4: `
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">
+                                部分 (b)(ii) — 檢驗宣稱（$PX &gt; 8\\text{ cm}$）
+                            </span>
+                            <span class="text-xs font-semibold text-emerald-600">最短距離</span>
+                        </div>
+                        <div class="text-sm text-slate-700 space-y-2.5 leading-relaxed">
+                            <p>
+                                對於平面 $QRS$ 上的任意一點 $X$，$PX$ 的最小可能距離為由 $P$ 至平面 $QRS$ 的垂直距離 $PH$。
+                            </p>
+                            <p>
+                                設 $K$ 為由 $P$ 至 $QS$ 的垂足，而 $H$ 為由 $P$ 至平面 $QRS$ 的垂足。先利用 $\\triangle PQS$ 的面積求 $PK$：
+                            </p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$\\frac{1}{2}(QS)(PK) = \\frac{1}{2}(PQ)(PS)\\sin\\angle QPS$$
+                                $$PK = \\frac{12 \\times 10 \\times \\sin 82^\\circ}{14.5120} \\approx 8.1885\\text{ cm}$$
+                            </div>
+                            <p>
+                                由於 $PK \\perp QS$ 及 $PH \\perp \\text{平面 } QRS$，可得 $HK \\perp QS$ 且 $\\angle PKH = 80^\\circ$。在直角三角形 $\\triangle PKH$ 中：
+                            </p>
+                            <div class="bg-slate-50 rounded-xl px-3 py-2 border border-slate-200/70">
+                                $$PH = PK \\sin 80^\\circ \\approx 8.1885 \\sin 80^\\circ \\approx 8.0641\\text{ cm}$$
+                            </div>
+                            <p>
+                                因此，對於平面 $QRS$ 上的<em>每一點</em> $X$：
+                                $$PX \\ge PH \\approx 8.06\\text{ cm} &gt; 8\\text{ cm}$$
+                            </p>
+                            <div class="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2.5">
+                                <span class="text-xs font-bold text-emerald-900">結論</span>
+                                <span class="text-sm font-extrabold text-emerald-700">正確，該宣稱成立！</span>
+                            </div>
+                        </div>
+                    `
+                }
+            };
+
+            function renderKaTeX(targetEl) {
+                try {
+                    if (typeof renderMathInElement === "function") {
+                        renderMathInElement(targetEl, {
+                            delimiters: [
+                                { left: "$$", right: "$$", display: true },
+                                { left: "$", right: "$", display: false }
+                            ],
+                            throwOnError: false
+                        });
+                    }
+                } catch (mathErr) {
+                    console.error("KaTeX rendering error:", mathErr);
+                }
+            }
+
+            function applyLanguage(lang) {
+                state.lang = lang;
+                const dict = I18N[lang];
+                document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+                document.title = dict.docTitle;
+
+                // Update toggle button highlight
+                const badgeEn = document.getElementById("langBadgeEn");
+                const badgeZh = document.getElementById("langBadgeZh");
+                if (lang === "en") {
+                    badgeEn.className = "px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-xs transition";
+                    badgeZh.className = "px-2 py-1 rounded-lg text-slate-500 transition";
+                } else {
+                    badgeEn.className = "px-2 py-1 rounded-lg text-slate-500 transition";
+                    badgeZh.className = "px-2 py-1 rounded-lg bg-white text-indigo-700 shadow-xs transition";
+                }
+
+                // Update all static/card elements with raw HTML + re-render KaTeX
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    const key = el.dataset.i18n;
+                    if (dict[key] !== undefined) {
+                        el.innerHTML = dict[key];
+                        renderKaTeX(el);
+                    }
+                });
+
+                // Refresh dynamic labels without resetting camera or fold animation
+                const cfg = STEP_CONFIGS[state.currentStep];
+                document.getElementById("stageBadgeText").textContent = cfg.badge[lang];
+                document.getElementById("stepCounterText").textContent = dict.stepCounter(state.currentStep + 1, STEP_CONFIGS.length);
+                document.getElementById("btnOrbitX").textContent = state.autoOrbitX ? dict.autoScanOn : dict.autoScanOff;
+                updateFoldUI();
+                if (scene) updateSceneGeometry();
+            }
 
             // =========================================================================
             // 3. THREE.JS SCENE OBJECTS
@@ -912,7 +1161,6 @@
                 // Extended translucent plane QRS (shown in step 4 so user sees plane QRS extends infinitely)
                 meshes.extendedPlaneQRS.visible = (step === 4);
                 if (step === 4) {
-                    // Align plane with x-axis and uR
                     const centerCm = new THREE.Vector3(0, 0, 0).addScaledVector(g.uR, 4.5);
                     meshes.extendedPlaneQRS.position.copy(cmVec(centerCm.x, centerCm.y, centerCm.z));
                     const xAxis = new THREE.Vector3(1, 0, 0);
@@ -1078,25 +1326,27 @@
 
                 // Update bottom live metric readout
                 const readout = document.getElementById("liveMetricReadout");
+                const dict = I18N[state.lang];
                 if (step === 3) {
-                    readout.textContent = `Fold: ${state.foldAngleDeg.toFixed(1)}°  |  RN = ${g.RN.toFixed(2)} cm`;
+                    readout.textContent = dict.metricB1(state.foldAngleDeg.toFixed(1), g.RN.toFixed(2));
                 } else if (step === 4) {
-                    readout.textContent = `Fold: ${state.foldAngleDeg.toFixed(1)}°  |  Min PH = ${g.PH.toFixed(2)} cm  |  PX = ${g.PX.toFixed(2)} cm`;
+                    readout.textContent = dict.metricB2(state.foldAngleDeg.toFixed(1), g.PH.toFixed(2), g.PX.toFixed(2));
                 } else {
-                    readout.textContent = `Fold Angle: ${state.foldAngleDeg.toFixed(1)}°`;
+                    readout.textContent = dict.metricFoldOnly(state.foldAngleDeg.toFixed(1));
                 }
             }
 
             function updateLiveB2Readout(g) {
                 const pxVal = document.getElementById("livePXValue");
                 const pxStatus = document.getElementById("livePXStatus");
+                const dict = I18N[state.lang];
                 pxVal.textContent = `${g.PX.toFixed(2)} cm`;
 
                 if (g.PX > 8.0) {
-                    pxStatus.textContent = "> 8 cm (Claim Holds)";
+                    pxStatus.textContent = dict.claimHolds;
                     pxStatus.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-600 text-white";
                 } else {
-                    pxStatus.textContent = "≤ 8 cm (Only if angle ≠ 80°)";
+                    pxStatus.textContent = dict.claimFails;
                     pxStatus.className = "px-2 py-0.5 rounded-full text-[11px] font-bold bg-rose-600 text-white";
                 }
             }
@@ -1115,27 +1365,42 @@
 
             const STEP_CONFIGS = [
                 {
-                    badge: "2D Unfolded Metal Sheet PQRS",
+                    badge: {
+                        en: "2D Unfolded Metal Sheet PQRS",
+                        zh: "2D 平放金屬片 PQRS"
+                    },
                     foldAngle: 180,
                     cam: { theta: 0.05, phi: 0.22, radius: 16.0, target: [0, 0, 0.5] }
                 },
                 {
-                    badge: "Part (a)(i): Cosine Formula in △PQS",
+                    badge: {
+                        en: "Part (a)(i): Cosine Formula in △PQS",
+                        zh: "部分 (a)(i)：於 △PQS 應用餘弦公式"
+                    },
                     foldAngle: 180,
                     cam: { theta: 0.08, phi: 0.24, radius: 13.8, target: [0, 0, -1.6] }
                 },
                 {
-                    badge: "Part (a)(ii): Sine Formula in △QRS",
+                    badge: {
+                        en: "Part (a)(ii): Sine Formula in △QRS",
+                        zh: "部分 (a)(ii)：於 △QRS 應用正弦公式"
+                    },
                     foldAngle: 180,
                     cam: { theta: -0.05, phi: 0.24, radius: 14.2, target: [-0.2, 0, 2.0] }
                 },
                 {
-                    badge: "Part (b)(i): Folded 80° — Perpendicular RN to Plane PQS",
+                    badge: {
+                        en: "Part (b)(i): Folded 80° — Perpendicular RN to Plane PQS",
+                        zh: "部分 (b)(i)：摺疊 80° — 至平面 PQS 的垂線 RN"
+                    },
                     foldAngle: 80,
                     cam: { theta: 0.88, phi: 1.08, radius: 13.5, target: [-0.3, 2.2, -0.8] }
                 },
                 {
-                    badge: "Part (b)(ii): Shortest Distance PH = 8.06 cm > 8 cm",
+                    badge: {
+                        en: "Part (b)(ii): Shortest Distance PH = 8.06 cm > 8 cm",
+                        zh: "部分 (b)(ii)：最短距離 PH = 8.06 cm > 8 cm"
+                    },
                     foldAngle: 80,
                     cam: { theta: 1.18, phi: 1.02, radius: 14.8, target: [0.3, 1.5, -1.8] }
                 }
@@ -1145,6 +1410,7 @@
                 stepIndex = Math.max(0, Math.min(STEP_CONFIGS.length - 1, stepIndex));
                 state.currentStep = stepIndex;
                 const cfg = STEP_CONFIGS[stepIndex];
+                const dict = I18N[state.lang];
 
                 // Trigger smooth fold transition
                 state.targetFoldAngleDeg = cfg.foldAngle;
@@ -1158,8 +1424,8 @@
                 state.isCameraLerping = true;
 
                 // Update HUD badge
-                document.getElementById("stageBadgeText").textContent = cfg.badge;
-                document.getElementById("stepCounterText").textContent = `Step ${stepIndex + 1} of ${STEP_CONFIGS.length}`;
+                document.getElementById("stageBadgeText").textContent = cfg.badge[state.lang];
+                document.getElementById("stepCounterText").textContent = dict.stepCounter(stepIndex + 1, STEP_CONFIGS.length);
 
                 // Show/hide interactive Point X Explorer
                 const explorer = document.getElementById("explorerB2");
@@ -1168,6 +1434,7 @@
                 } else {
                     explorer.classList.add("hidden");
                     state.autoOrbitX = false;
+                    document.getElementById("btnOrbitX").textContent = dict.autoScanOff;
                 }
 
                 // Update Nav pills
@@ -1180,7 +1447,7 @@
                     }
                 });
 
-                // Highlight corresponding solution card & smoothly scroll it into view on desktop
+                // Highlight corresponding solution card
                 document.querySelectorAll("[data-step-card]").forEach((card) => {
                     const s = Number(card.dataset.stepCard);
                     if (s === stepIndex) {
@@ -1304,7 +1571,13 @@
                 // Auto-Scan X around H on plane QRS
                 document.getElementById("btnOrbitX").addEventListener("click", () => {
                     state.autoOrbitX = !state.autoOrbitX;
-                    document.getElementById("btnOrbitX").textContent = state.autoOrbitX ? "Stop Scan" : "Auto-Scan X";
+                    const dict = I18N[state.lang];
+                    document.getElementById("btnOrbitX").textContent = state.autoOrbitX ? dict.autoScanOn : dict.autoScanOff;
+                });
+
+                // English / Traditional Chinese switcher button
+                document.getElementById("btnLangToggle").addEventListener("click", () => {
+                    applyLanguage(state.lang === "en" ? "zh" : "en");
                 });
 
                 // 8 cm sphere toggle
@@ -1348,17 +1621,18 @@
                 const foldSlider = document.getElementById("foldSlider");
                 const foldLabel = document.getElementById("foldAngleLabel");
                 const btnText = document.getElementById("btnAnimateFoldText");
+                const dict = I18N[state.lang];
 
                 foldSlider.value = state.foldAngleDeg.toFixed(1);
                 if (Math.abs(state.foldAngleDeg - 180) < 0.6) {
-                    foldLabel.textContent = "180° (Flat)";
-                    btnText.textContent = "Fold to 80°";
+                    foldLabel.textContent = dict.foldFlat;
+                    btnText.textContent = dict.btnFoldTo80;
                 } else if (Math.abs(state.foldAngleDeg - 80) < 0.6) {
-                    foldLabel.textContent = "80° (Folded)";
-                    btnText.textContent = "Unfold to 180°";
+                    foldLabel.textContent = dict.foldFolded;
+                    btnText.textContent = dict.btnUnfoldTo180;
                 } else {
                     foldLabel.textContent = `${state.foldAngleDeg.toFixed(1)}°`;
-                    btnText.textContent = state.targetFoldAngleDeg === 80 ? "Folding..." : "Unfolding...";
+                    btnText.textContent = state.targetFoldAngleDeg === 80 ? dict.btnFolding : dict.btnUnfolding;
                 }
             }
 
@@ -1431,20 +1705,13 @@
             // 9. INITIALIZATION ON WINDOW LOAD (with KaTeX Rendering)
             // =========================================================================
             window.onload = function () {
-                try {
-                    // Render all LaTeX mathematical expressions via KaTeX auto-render
-                    if (typeof renderMathInElement === "function") {
-                        renderMathInElement(document.body, {
-                            delimiters: [
-                                { left: "$$", right: "$$", display: true },
-                                { left: "$", right: "$", display: false }
-                            ],
-                            throwOnError: false
-                        });
-                    }
-                } catch (mathErr) {
-                    console.error("KaTeX rendering error:", mathErr);
-                }
+                // Snapshot original English raw HTML (with intact LaTeX delimiters) before KaTeX renders
+                document.querySelectorAll("[data-i18n]").forEach((el) => {
+                    I18N.en[el.dataset.i18n] = el.innerHTML;
+                });
+
+                // Render all LaTeX mathematical expressions via KaTeX auto-render
+                renderKaTeX(document.body);
 
                 try {
                     initThree();
